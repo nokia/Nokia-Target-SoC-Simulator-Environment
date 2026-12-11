@@ -1,0 +1,5 @@
+# Example 1 with timesync TSS startup file
+XTERM_MODEL ex1-timesync epbases=0:0x17000000:0x1000
+
+# Using the same QEMU as in the regular ex1 example
+XTERM_QEMU ${TSS_CONFIG_DIR}/ex1/ex1-qemu.sh

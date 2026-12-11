@@ -1,0 +1,21 @@
+build*/**
+
+install/**
+build*/
+
+install/
+
+dropbox/
+!dropbox/.gitkeep
+
+logs/
+!logs/.gitkeep
+
+images/mem/*
+!images/mem/.gitkeep
+
+# User-supplied OS images for local Docker builds only — do not commit binaries to git.
+images/os/*
+!images/os/.gitkeep
+!images/os/tss_rootfs.ext4
+!images/os/TSS_Image

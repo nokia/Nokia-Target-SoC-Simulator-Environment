@@ -1,0 +1,6 @@
+[submodule "ext/tss-qemu"]
+	path = ext/tss-qemu
+	url = https://github.com/nokia/Nokia-Target-SoC-Simulator-Qemu.git
+[submodule "src/tss-core"]
+	path = src/tss-core
+	url = https://github.com/nokia/Nokia-Target-SoC-Simulator-Core.git

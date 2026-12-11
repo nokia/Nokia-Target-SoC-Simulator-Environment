@@ -1,0 +1,6 @@
+RAM testram 0 0x10000000 1M
+ROM testrom 0 0x98000000 0x1000 ${TSS_MEM_DIR}/test_rom_file
+RAM uio-ram 0 0x20000000 1M
+ROM uio-rom 0 0x98100000 0x1000 ${TSS_MEM_DIR}/test_rom_file
+
+XTERM_QEMU ./tss-shm-be-example-qemu.sh

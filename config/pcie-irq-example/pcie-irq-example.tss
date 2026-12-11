@@ -1,0 +1,5 @@
+# PCIe IRQ Example
+XTERM_MODEL pcie-irq epbases=208:0x17001000 irq=211:0x0
+XTERM_MODEL pcie-irq epbases=308:0x17001000 msi=311:0x0:0x2
+XTERM_MODEL pcie-irq epbases=408:0x17001000 msix=411:0x0:0x3
+XTERM_QEMU ./pcie-irq-example-qemu.sh

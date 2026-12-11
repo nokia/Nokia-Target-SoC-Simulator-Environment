@@ -1,0 +1,3 @@
+# Example 1 TSS startup file
+XTERM_MODEL ex1 epbases=0:0x17000000:0x1000
+XTERM_QEMU ./ex1-qemu.sh

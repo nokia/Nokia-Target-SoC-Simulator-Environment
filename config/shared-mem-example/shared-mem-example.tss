@@ -1,0 +1,4 @@
+# Demo for just TSS shared memories
+RAM test_ram 0 0x40000000 0x1000
+NVRAM test_nvram 0 0x15000000 0x200 ${TSS_MEM_DIR}/test_nvram_file
+ROM test_rom 2 0x5000 0x100 ${TSS_MEM_DIR}/test_rom_file

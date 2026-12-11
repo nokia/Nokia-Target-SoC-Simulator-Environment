@@ -1,0 +1,7 @@
+# Minimal TSS startup script for register-width example
+
+# Start the register-width model
+XTERM_MODEL register-width epbases=0:0x16000000:0x10
+
+# Start QEMU with tss-bridge
+XTERM_QEMU ./register-width-example-qemu.sh

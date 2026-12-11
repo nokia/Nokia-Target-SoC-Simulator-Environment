@@ -1,0 +1,20 @@
+#
+# (C) 2026 Nokia
+# Licensed under the GNU General Public License v2.0 only
+# SPDX-License-Identifier: GPL-2.0-only
+
+echo ""
+echo "Welcome to TSS!"
+echo "You are now running a simulated target machine:"
+uname -a
+echo ""
+echo "Shared folder mounted at /dropbox contains binaries and other data that you can compile on the host for the target machine"
+echo ""
+echo "To create a hardware transaction, you can use 'devmem' to read and write physical addresses. For example if you have a hardware model with a register interface at address 0x17000000, you can read the first register value with the command:"
+echo ""
+echo "devmem 0x17000000 32"
+echo ""
+echo ""
+echo "Have fun and be ready to make history!"
+echo "  - Panu and the TSS team"
+echo ""

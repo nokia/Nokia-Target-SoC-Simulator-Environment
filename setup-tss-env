@@ -1,0 +1,67 @@
+#!/bin/bash
+#
+# (C) 2026 Nokia
+# Licensed under the GNU General Public License v2.0 only
+# SPDX-License-Identifier: GPL-2.0-only
+
+
+PROJECT_ROOT="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+export_and_echo() {
+  export "$@"
+  echo export "$@"
+}
+
+add_to_path_if_not_exists() {
+  local var_name="$1"
+  local dir="$2"
+
+  if [[ ":${!var_name}:" != *":$dir:"* ]]; then
+    export "$var_name=$dir:${!var_name}"
+    echo "Added '$dir' to $var_name."
+  else
+    echo "'$dir' is already in $var_name."
+  fi
+}
+
+# General TSS environment
+setup_general() {
+  echo "General settings"
+
+  pushd $PROJECT_ROOT > /dev/null
+
+  export_and_echo TSS_ROOT_DIR=$PROJECT_ROOT
+
+  export_and_echo TSS_INSTALL_DIR=$TSS_ROOT_DIR/install
+
+  export_and_echo TSS_BIN_DIR=$TSS_INSTALL_DIR/bin
+  export_and_echo TSS_LIB_DIR=$TSS_INSTALL_DIR/lib
+  export_and_echo TSS_LIB64_DIR=$TSS_INSTALL_DIR/lib64
+
+  export_and_echo TSS_CONFIG_DIR=$TSS_ROOT_DIR/config
+  export_and_echo TSS_SCRIPT_DIR=$TSS_ROOT_DIR/scripts
+
+  export_and_echo TSS_MEM_DIR=$TSS_ROOT_DIR/images/mem
+  export_and_echo TSS_OS_DIR=$TSS_ROOT_DIR/images/os
+
+  export_and_echo TSS_LOG_DIR=$TSS_ROOT_DIR/logs
+
+  export_and_echo TSS_DROPBOX_DIR=$TSS_ROOT_DIR/dropbox
+
+  add_to_path_if_not_exists "PATH" "$TSS_BIN_DIR"
+  add_to_path_if_not_exists "LD_LIBRARY_PATH" "$TSS_LIB_DIR"
+  add_to_path_if_not_exists "LD_LIBRARY_PATH" "$TSS_LIB64_DIR"
+
+  popd > /dev/null
+}
+
+
+if [ "${BASH_SOURCE[0]}" -ef "$0" ]
+then
+    echo "ERROR: this must be SOURCED, NOT EXECUTED in a shell."
+    exit 1
+fi
+
+setup_general
+
+export_and_echo TSS_SETUP_DONE=1

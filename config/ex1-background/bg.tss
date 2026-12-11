@@ -1,0 +1,1 @@
+BG_MODEL ex1 epbases=0:0x17000000:0x1000 > $TSS_LOG_DIR/ex1.log 2>&1

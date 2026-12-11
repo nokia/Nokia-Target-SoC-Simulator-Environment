@@ -1,0 +1,18 @@
+Nokia Target SoC Simulator Environment — Licensing Information
+==============================================================
+
+The source code in this repository (tss-environment) is licensed under the
+GNU General Public License, Version 2.0 only (GPL-2.0-only).
+
+A copy of the GNU General Public License Version 2 is provided in the `COPYING` file.
+
+See `LICENSE.md` and `LICENSES/` for the full licensing guide and verbatim license texts.
+
+Submodule Licensing
+-------------------
+This repository includes external components and submodules. Each submodule
+is governed by its own license terms. Please refer to the licensing information
+and files located within their respective directories:
+
+- `src/tss-core/`: Refer to the documentation and license files in `src/tss-core/`
+- `ext/tss-qemu/`: Refer to `ext/tss-qemu/LICENSE` and related license documentation

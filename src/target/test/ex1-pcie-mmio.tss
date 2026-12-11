@@ -1,0 +1,8 @@
+# Example 1 TSS startup file
+XTERM_MODEL ex1 epbases=0:0x17000000:0x1000
+
+# Configuration for 2 ex1 models mapped to PCI MMIO
+XTERM_MODEL ex1 epbases=2:0x20000000:0x100
+XTERM_MODEL ex1 epbases=8:0x8000000000:0x100
+
+XTERM_QEMU ./ex1-pcie-mmio-qemu.sh
