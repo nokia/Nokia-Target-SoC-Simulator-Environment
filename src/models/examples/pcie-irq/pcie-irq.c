@@ -86,9 +86,9 @@ static void send_irq(void) {
 
 static void *interrupt(void *ptr) {
   (void)ptr;
-  char c;
+  int c;
   printf("Press Enter to send interrupt\n");
-  while((c = (char)getchar()) != EOF) {
+  while((c = getchar()) != EOF) {
     printf("Sending IRQ\n");
 
     // write to interrupt register
@@ -104,6 +104,7 @@ static void *interrupt(void *ptr) {
 
 static void *msix_interrupt(void *ptr) {
   char c[2];
+  int ch;
   uint64_t vector;
   int *vectors = (int *)ptr;
   char max_char = (char)((*vectors - 1) + '0');
@@ -112,7 +113,8 @@ static void *msix_interrupt(void *ptr) {
   printf("Press number between 0 and %c and Enter to send %s interrupt\n",
          max_char,
          (IRQ_TYPE_MSIX == interrupt_type) ? "MSI-X" : "MSI");
-  while((c[0] = (char)getchar()) != EOF) {
+  while((ch = getchar()) != EOF) {
+    c[0] = (char)ch;
     if(c[0] >= '0' && c[0] <= max_char) {
       c[1] = '\0';
       vector = strtoul(c, 0, 0);
